@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout do código
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
       - name: Instalar Semgrep
         run: pip install semgrep
@@ -16,7 +16,7 @@ jobs:
         run: semgrep --config auto --recursive . --json > relatorio-sast.json
 
       - name: Upload do relatório
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@v4
         with:
           name: relatorio-sast
           path: relatorio-sast.json
